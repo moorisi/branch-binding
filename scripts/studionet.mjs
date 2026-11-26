@@ -188,9 +188,12 @@ async function transact(label) {
       const body = await prepareManifest(label, account.address);
       entry.manifest_base64 = body.toString("base64");
     }
-    await rpc("sim_fundAccount", [account.address, 1e18]);
-    const balance = BigInt(await read(() => rpc("eth_getBalance", [account.address, "latest"])));
-    assert(balance >= 1_000_000_000_000_000_000n);
+    const balance = async () => BigInt(await rpc("eth_getBalance", [account.address, "latest"]));
+    const minimumBalance = 1_000_000_000_000_000_000n;
+    await read(async () => {
+      if (await balance() < minimumBalance) await rpc("sim_fundAccount", [account.address, 1e18]);
+    });
+    assert(await read(balance) >= minimumBalance);
     const signer = {
       ...account,
       async signTransaction(transaction) {
@@ -231,6 +234,7 @@ async function transact(label) {
 
 if (verify) {
   assert.deepEqual(ledger.transactions.map(entry => entry.label), labels);
+  assert.notEqual(ledger.transactions[1].sender.toLowerCase(), ledger.transactions[2].sender.toLowerCase());
   for (const entry of ledger.transactions) await verifyStep(entry);
   for (const entry of ledger.transactions.slice(1)) {
     assert.match(entry.manifest_commit, /^[0-9a-f]{40}$/);

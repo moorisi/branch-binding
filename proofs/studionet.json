@@ -1,0 +1,64 @@
+{
+  "network": "studionet",
+  "revision": "778a515f29e0acc43d96198ff563709166311b4f",
+  "source_sha256": "114e66258e85ef3715afc836f1f776558f07322d44c94063989f36f9ec6eec9b",
+  "repository_id": 1473067400,
+  "transactions": [
+    {
+      "label": "deploy",
+      "sender": "0x93895AD14d17e6b14cC5D0D6C7851f3212256caC",
+      "test_fee_deposit_wei": "25000000000002588",
+      "evm_hash": "0x3aafcfe58b8622d384718daf862a1ae942be9be5d4975ce8b60b972fc03811e3",
+      "hash": "0x3aafcfe58b8622d384718daf862a1ae942be9be5d4975ce8b60b972fc03811e3",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 3,
+      "votes": 5
+    },
+    {
+      "label": "bind",
+      "sender": "0xD488Eb87BD738CfB6a2Aa471f0504eA4f5Ff0D1d",
+      "manifest_base64": "ewogICJyZXBvc2l0b3J5X2lkIjogMTQ3MzA2NzQwMCwKICAiY2hhaW5faWQiOiA2MTk5OSwKICAicmVnaXN0cnkiOiAiMHg1ODhjMjgyN2MyOGIzNjM5MGQxYWRkNDNlZGZhMmI5YTcyZmM1ZWQ5IiwKICAiZ2VuZXJhdGlvbiI6IDEsCiAgImFjdGlvbiI6ICJiaW5kIiwKICAid2FsbGV0IjogIjB4ZDQ4OGViODdiZDczOGNmYjZhMmFhNDcxZjA1MDRlYTRmNWZmMGQxZCIsCiAgInZhbGlkX3VudGlsIjogMTc5NTc4MDUxMQp9Cg==",
+      "test_fee_deposit_wei": "125000000000002588",
+      "evm_hash": "0x2cf93480b6d5aa007d6207e44caa16e9c3e55f4a8ed79820842657051cb7321f",
+      "hash": "0x2cf93480b6d5aa007d6207e44caa16e9c3e55f4a8ed79820842657051cb7321f",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 4,
+      "votes": 5,
+      "record": {
+        "action": "bind",
+        "blob_sha": "a750d3e127b429053ef343708214f3f1c95fff25",
+        "generation": 1,
+        "status": "bound",
+        "valid_until": 1795780511,
+        "wallet": "0xd488eb87bd738cfb6a2aa471f0504ea4f5ff0d1d"
+      },
+      "resolved_wallet": "0xd488eb87bd738cfb6a2aa471f0504ea4f5ff0d1d",
+      "manifest_commit": "2c9ec8aaf5f73cff7ca762ba730be296f31bf7ea"
+    },
+    {
+      "label": "revoke",
+      "sender": "0xa856B68dE04961dFF54844BDE3cc2162a6b4cc94",
+      "manifest_base64": "ewogICJyZXBvc2l0b3J5X2lkIjogMTQ3MzA2NzQwMCwKICAiY2hhaW5faWQiOiA2MTk5OSwKICAicmVnaXN0cnkiOiAiMHg1ODhjMjgyN2MyOGIzNjM5MGQxYWRkNDNlZGZhMmI5YTcyZmM1ZWQ5IiwKICAiZ2VuZXJhdGlvbiI6IDIsCiAgImFjdGlvbiI6ICJyZXZva2UiLAogICJ3YWxsZXQiOiBudWxsLAogICJ2YWxpZF91bnRpbCI6IDAKfQo=",
+      "test_fee_deposit_wei": "125000000000002588",
+      "evm_hash": "0x0b2231a575e22c3dda5b5b91cd4001ca0e0a83c2793dfc85c48835b5d7cde0b3",
+      "hash": "0x0b2231a575e22c3dda5b5b91cd4001ca0e0a83c2793dfc85c48835b5d7cde0b3",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 3,
+      "votes": 5,
+      "record": {
+        "action": "revoke",
+        "blob_sha": "479bdd722b8b3736828ee78a215ceb9c79437d4b",
+        "generation": 2,
+        "status": "revoked",
+        "valid_until": 0,
+        "wallet": null
+      },
+      "resolved_wallet": null,
+      "manifest_commit": "61efb724748c223307e1a7b637cddbf7480677bd"
+    }
+  ],
+  "contract": "0x588c2827C28B36390d1Add43EdFa2B9a72fc5eD9"
+}
