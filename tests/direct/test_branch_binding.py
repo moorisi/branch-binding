@@ -18,13 +18,13 @@ def contract(direct_deploy):
 
 
 def address(value):
-    return (value if isinstance(value, str) else "0x" + bytes(value).hex()).lower()
+    return str(value).lower()
 
 
-def manifest(contract, wallet, **changes):
+def manifest(contract, designated, **changes):
     return {
         "repository_id": ID, **contract.manifest_domain(), "generation": 1,
-        "action": "bind", "wallet": address(wallet), "valid_until": int(time.time()) + 86400,
+        "action": "bind", "wallet": address(designated), "valid_until": int(time.time()) + 86400,
         **changes,
     }
 
