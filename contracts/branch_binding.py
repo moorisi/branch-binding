@@ -90,7 +90,7 @@ def _now() -> int:
 
 
 class BranchBinding(gl.Contract):
-    records: TreeMap[u64, str]
+    records: TreeMap[str, str]
 
     def __init__(self):
         pass
@@ -128,7 +128,7 @@ class BranchBinding(gl.Contract):
         else:
             status = "revoked"
         record = {"status": status, **manifest}
-        self.records[repository] = json.dumps(record, sort_keys=True, separators=(",", ":"))
+        self.records[str(int(repository))] = json.dumps(record, sort_keys=True, separators=(",", ":"))
         return record
 
     @gl.public.write
@@ -137,7 +137,7 @@ class BranchBinding(gl.Contract):
         if record is None or record["status"] != "bound" or record["wallet"] != str(gl.message.sender_address).lower():
             raise gl.vm.UserError("Only the bound wallet can withdraw")
         record["status"] = "withdrawn"
-        self.records[repository] = json.dumps(record, sort_keys=True, separators=(",", ":"))
+        self.records[str(int(repository))] = json.dumps(record, sort_keys=True, separators=(",", ":"))
 
     @gl.public.view
     def manifest_domain(self) -> dict:
@@ -145,8 +145,9 @@ class BranchBinding(gl.Contract):
 
     @gl.public.view
     def get_record(self, repository: u64) -> dict | None:
-        if repository in self.records:
-            return json.loads(self.records[repository])
+        key = str(int(repository))
+        if key in self.records:
+            return json.loads(self.records[key])
         return None
 
     @gl.public.view

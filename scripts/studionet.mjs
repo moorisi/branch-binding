@@ -232,6 +232,16 @@ async function transact(label) {
 if (verify) {
   assert.deepEqual(ledger.transactions.map(entry => entry.label), labels);
   for (const entry of ledger.transactions) await verifyStep(entry);
+  for (const entry of ledger.transactions.slice(1)) {
+    assert.match(entry.manifest_commit, /^[0-9a-f]{40}$/);
+    const response = await read(async () => {
+      const result = await fetch(`${evidenceUrl}?ref=${entry.manifest_commit}`, { signal: AbortSignal.timeout(15_000) });
+      assert(result.ok, `GitHub Contents HTTP ${result.status}`);
+      return result.json();
+    });
+    assert.equal(response.sha, entry.record.blob_sha);
+    assert.deepEqual(Buffer.from(response.content, "base64"), Buffer.from(entry.manifest_base64, "base64"));
+  }
   const current = await view("get_record", [BigInt(repository)]);
   assert(current.generation >= 2);
   if (current.generation === 2) {
